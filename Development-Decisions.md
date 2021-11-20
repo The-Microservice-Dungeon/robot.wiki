@@ -15,6 +15,6 @@ The Commit-Messages follow the conventional commit standard:
 https://www.conventionalcommits.org/en/v1.0.0/
 
 ### Testing
-Jacoco has been added to the project to automatically generate Test Coverage reports. In Pull Requests Reviews it should be checked that the test coverage for the newly written code is at a maximum.
+Jacoco has been added to the project to automatically generate Test Coverage reports. In Pull Requests Reviews it should be checked that no important branches have been missed when writing tests.
 
 
