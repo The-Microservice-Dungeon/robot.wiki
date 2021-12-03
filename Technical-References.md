@@ -1,5 +1,12 @@
 # Domain model
 
+![Domainmodel Robot v1](https://github.com/The-Microservice-Dungeon/decisionlog/blob/main/_decisions/images/Domainmodel_Robot_v1.jpg)
+
+- movement: robot doesn't need the whole map, it just asks the map service if the received movement command is valid; robot also needs the feedback from the map which movement-difficulty the commanded move has
+- upgrade status: robot receives the data from trading if upgrades are bought, stores this and tracks the multiplier (which is dependant on the total bought upgrades for each robot)
+- inventory - resources: simple counter for each resource type which can be added/subtracted
+- robot: health, attack power, energy, position (+ tiletype(spawn, spacestation, normal)), ownership of player, upgrade status, inventory (capacity, contents), special item holding
+
 # Sequence diagrams
 
 ## Blocking sequence
@@ -8,7 +15,7 @@
 
 ![Robot blocking sequence](https://github.com/The-Microservice-Dungeon/decisionlog/blob/main/_decisions/images/robot-block-seq.png)
 
-## Contexts which interact with this sequence
+### Contexts which interact with this sequence
 
 * game service: issues the command which was received by the player  
 * robot service: processes the command and throws event according to the result
