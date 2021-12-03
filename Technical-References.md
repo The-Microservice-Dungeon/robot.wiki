@@ -2,7 +2,7 @@
 
 ## Sequence diagram
 
-![Robot blocking sequence](./images/robot-block-seq.png)
+![Robot blocking sequence](https://github.com/The-Microservice-Dungeon/decisionlog/blob/main/_decisions/images/robot-block-seq.png)
 
 ## Contexts which interact with this sequence
 
