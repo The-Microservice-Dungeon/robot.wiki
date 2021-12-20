@@ -56,16 +56,19 @@ Hiding the result behind a command uuid will obfuscate the information but resul
 ### Contexts which interact with this sequence
 
 * game service: issues the command which was received by the player  
-* robot service: processes the command, requests random planet from map and throws event according to the result
-* map service: provides a random existing planet
+* robot service: processes the command, determines a random planet and throws events according to the result
+* map service: provides a list of all planets
 
 ### Additional information
 
-#### Fighting item
-The received item type determines if a robot uuid or a planet uuid is expected.
+### Fighting item
+The received item type determines if a robot uuid or a planet uuid is expected. E.g. robot uuid for the targeted rocket and planet uuid for the nuke.
 
-#### Movement item (wormhole)
-The robot service needs the possibility to ask the map for a random valid planet uuid, get all planet data (analog to regular movement) and then throw the result as event with command uuid (to obfuscate) and planet info. This is very close to the movement but doesn't happen with the batch of regular movement commands.
+### Repair item
+The received item type determines if a robot uuid or a planet uuid is expected. E.g. robot uuid for a single repair and planet uuid for the repair swarm.
+
+### Movement item (wormhole)
+The robot service requests a list of all planets from the map service and chooses a random one. The location of the robot is changes accordingly and a success event is thrown. Additionaly, the two events after a successful movement (refer to [Robot movement sequence](./images/robot-movent-seq.png)) are also thrown.
 
 
 ## Mining sequence
@@ -81,9 +84,8 @@ The robot service needs the possibility to ask the map for a random valid planet
 * map service: handles the amount of available resources
 
 ### Additional information
-
-All mining requests issued to the map service have to be processed by them before sending the results back to the robot service.    
-The player states which resource should be mined, so the robot service just checks if the specific robot is able to do that (mining level) and if yes, calculates the amount. The robot service then combines all requests for one planet and sends a mining request with the total amount per planet to the map service. Map then returns the amount which can be mined (requested value or below) and robot then distributes the received resources fairly between all participating robots for the planet.
+All mining requests are received as a package from the game service and processed together. To determine if the requests are valid and the corresponding robot has the ability to mine the resource on its location, the robot service first requests the type of the resource from the map service.  
+The robot service then combines all valid requests for one planet and sends a mining request with the total amount per planet to the map service. Map then returns the amount which can be mined (requested value or below) and robot then distributes the received resources fairly between all participating robots for the planet.
 
 
 ## Movement sequence
@@ -95,13 +97,13 @@ The player states which resource should be mined, so the robot service just chec
 ### Contexts which interact with this sequence
 
 * game service: issues the command which was received by the player  
-* robot service: processes the command, issues requests to map, processes the results and throws event according to the result  
-* map service: checks the validation of the move by providing info whether 2 planets are neighbors or not
+* robot service: processes the command, issues request to map, checks if two planets are neighbors, processes the results and throws event according to the result  
+* map service: provides neighbors of a planet
 
 ### Additional information
 
-A successful result of the move has to incluse all planet data of the new position. This info has to be obfuscated so that not every player can just read the most recent planet data of all visited planets. Therefore the planet info has to be obfuscated via the command uuid.
-After a successful movement two events are thrown. The first one which indicates the success of the movement. It contains the remaining energy of the robot, the planet data of the target planet and the uuids of all robots located there. The second event is mapped to the command uuid and provides all neighbors for the target planet after a successful move.
+A successful result of the move has to incluse all planet data of the new position. This info has to be obfuscated so that not every player can just read the most recent planet data of all visited planets. Therefore the planet info has to be obfuscated via the command uuid.  
+After a successful movement two events are thrown. The first one which indicates the success of the movement. It contains the remaining energy of the robot, the planet data of the target planet and the uuids of all robots located there. The second event is mapped to the command uuid and provides all neighbors for the target planet after a successful move.  
 If a player tries to move a robot which is on a blocked planet, the robot service will just throw an event to report the failure and that round is lost for that specific robot.
 
 
