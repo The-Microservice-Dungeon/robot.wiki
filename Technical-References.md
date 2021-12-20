@@ -48,6 +48,8 @@ Hiding the result behind a command uuid will obfuscate the information but resul
 
 #### Fighting items
 ![Robot combat item usage sequence](https://github.com/The-Microservice-Dungeon/decisionlog/blob/main/_decisions/images/robot-item-fighting-seq.png)
+#### Repair items
+![Robot repair item usage sequence](https://github.com/The-Microservice-Dungeon/decisionlog/blob/main/_decisions/images/robot-item-repair-seq.png)
 #### Movement items
 ![Robot movement item usage sequence](https://github.com/The-Microservice-Dungeon/decisionlog/blob/main/_decisions/images/robot-item-movent-seq.png)
 
