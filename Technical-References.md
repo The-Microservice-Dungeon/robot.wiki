@@ -29,7 +29,7 @@ No other service needs to know whether a planet is blocked or not so this inform
 
 ### Sequence diagram
 
-![Robot fighting sequence](https://github.com/The-Microservice-Dungeon/decisionlog/blob/main/_decisions/images/robot-item-fighting-seq.png)  
+![Robot fighting sequence](https://github.com/The-Microservice-Dungeon/decisionlog/blob/main/_decisions/images/robot-fighting-seq.png)  
 
 ### Contexts which interact with this sequence
 
